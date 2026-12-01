@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Collections Copilot</title>
+<meta name="description" content="Paste a Tally receivables export and see who to chase today, each customer's credit health, and a ready WhatsApp follow-up in English, Hinglish or Gujarati.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Gujarati:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#121212;--ink2:#555;--ink3:#999;--line:#e6e6ea;--accent:#6d3df5;--accent-soft:#f0ebff;--good:#0f7b4f;--good-soft:#e6f5ee;--warn:#9a6700;--warn-soft:#fff5d6;--bad:#b42318;--bad-soft:#fdecea;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Noto Sans Gujarati",system-ui,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.mark{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#6d3df5,#3b1fa3);color:#fff;display:grid;place-items:center;font-size:13px}
+.top small{color:var(--ink3);font-size:12.5px}
+h1{font-size:clamp(24px,4vw,34px);line-height:1.15;letter-spacing:-.02em;margin:0 0 8px;font-weight:600}
+.sub{color:var(--ink2);margin:0 0 20px;max-width:700px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.kpi{padding:14px 16px}
+.kpi .l{color:var(--ink3);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.kpi .v{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
+.kpi .h{color:var(--ink2);font-size:12.5px}
+.ask{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:12px}
+.ask .q{color:var(--ink3);font-size:13px;margin-right:4px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.answer{padding:0 16px 12px;color:var(--ink2);font-size:14px}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--ink3);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#fafafb}
+tbody tr.sel{background:var(--accent-soft)}
+.name{font-weight:500}
+.meta{color:var(--ink3);font-size:12.5px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.good{background:var(--good-soft);color:var(--good)}.warn{background:var(--warn-soft);color:var(--warn)}.bad{background:var(--bad-soft);color:var(--bad)}
+.score{display:flex;align-items:center;gap:8px}
+.bar{width:54px;height:6px;border-radius:9px;background:#eee;overflow:hidden}.bar i{display:block;height:100%}
+.panel{padding:16px;position:sticky;top:16px}
+.panel h2{margin:0;font-size:18px;letter-spacing:-.01em}
+.panel .why{list-style:none;margin:12px 0;padding:0;font-size:13.5px;color:var(--ink2)}
+.panel .why li{padding:6px 0;border-top:1px solid var(--line)}
+.panel .why li:first-child{border-top:0}
+.tabs{display:flex;gap:6px;margin:10px 0}
+.msg{white-space:pre-wrap;background:#e7ffdb;border:1px solid #cdeec0;border-radius:12px;padding:12px 14px;font-size:14.5px;line-height:1.55;min-height:120px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+button.btn{font:inherit;font-size:14px;font-weight:500;border-radius:10px;padding:8px 14px;cursor:pointer;border:1px solid var(--line);background:#fff}
+button.primary,a.primary{background:#1fa855;border-color:#1fa855;color:#fff;text-decoration:none;font-size:14px;font-weight:500;border-radius:10px;padding:8px 14px;display:inline-block}
+details.data{margin-top:18px;padding:14px 16px}
+details.data summary{cursor:pointer;font-weight:500}
+textarea{width:100%;min-height:150px;margin-top:10px;font:12.5px/1.5 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:10px;padding:10px}
+.note{color:var(--ink3);font-size:12.5px;margin-top:8px}
+.err{color:var(--bad);font-size:13px;margin-top:6px}
+footer{margin-top:28px;color:var(--ink3);font-size:12.5px}
+@media (max-width:860px){.row{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.panel{position:static}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="mark">₹</div>Collections Copilot</div>
+    <small>A weekend-sized prototype by Dhruv Paleja · sample data · runs in your browser</small>
+  </div>
+  <h1>Who should we chase today, and what do we say?</h1>
+  <p class="sub">Paste a receivables export from Tally (or use the sample). You get the money at risk, each customer's credit health based on how late they actually pay, a ranked "chase today" list, and a WhatsApp follow-up in the customer's language, with the tone set by how overdue they are.</p>
+
+  <div class="row" id="kpis"></div>
+
+  <div class="card ask">
+    <span class="q">Ask:</span>
+    <button class="chip" data-q="owe">Who owes us the most?</button>
+    <button class="chip" data-q="slip">Who is slipping?</button>
+    <button class="chip" data-q="week">What falls due this week?</button>
+    <button class="chip" data-q="all" aria-pressed="true">Chase list</button>
+  </div>
+  <div class="answer" id="answer"></div>
+
+  <div class="grid">
+    <div class="card" style="overflow:hidden">
+      <table>
+        <thead><tr><th>Customer</th><th class="num">Overdue</th><th class="hide-sm">Oldest</th><th>Credit health</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="card panel" id="panel"></div>
+  </div>
+
+  <details class="card data">
+    <summary>Use your own data (CSV)</summary>
+    <p class="note">Columns: <code>customer, contact, phone, language, invoice, invoice_date, amount, credit_days, paid_date</code>. Leave <code>paid_date</code> empty if unpaid. Language is <code>en</code>, <code>hi</code> or <code>gu</code>. Dates are YYYY-MM-DD.</p>
+    <textarea id="csv" spellcheck="false"></textarea>
+    <div class="acts"><button class="btn" id="load">Analyse this data</button><button class="btn" id="reset">Back to sample</button></div>
+    <div class="err" id="err"></div>
+  </details>
+
+  <footer>How the score works: 100 points, minus points for how late a customer has paid on past invoices, minus points for how much of their balance is overdue, minus a penalty if they're paying later than they used to. It's illustrative, built to show the product idea, not real financial advice.</footer>
+</div>
+
+<script>
+const SELLER = "Shree Pipes & Fittings";
+const DAY = 864e5;
+const today = new Date(new Date().toDateString());
+const iso = d => d.toISOString().slice(0,10);
+const ago = n => iso(new Date(today - n*DAY));
+
+// Illustrative sample: a Mumbai pipes & fittings distributor. Dates are relative to today so the demo stays current.
+function sampleCSV(){
+  const r = [
+    ["Aster Industries","Mehul","9800000001","gu","AS-1041",ago(120),240000,30,ago(84)],
+    ["Aster Industries","Mehul","9800000001","gu","AS-1077",ago(90),180000,30,ago(48)],
+    ["Aster Industries","Mehul","9800000001","gu","AS-1102",ago(62),200000,30,ago(26)],
+    ["Aster Industries","Mehul","9800000001","gu","AS-1139",ago(48),120000,30,""],
+    ["Jain Industries","Rakesh","9800000002","hi","JN-2011",ago(100),90000,45,ago(52)],
+    ["Jain Industries","Rakesh","9800000002","hi","JN-2048",ago(70),110000,45,ago(22)],
+    ["Jain Industries","Rakesh","9800000002","hi","JN-2090",ago(20),670000,45,""],
+    ["Patel Traders","Bhavesh","9800000003","gu","PT-3301",ago(110),150000,30,ago(70)],
+    ["Patel Traders","Bhavesh","9800000003","gu","PT-3345",ago(75),210000,30,ago(25)],
+    ["Patel Traders","Bhavesh","9800000003","gu","PT-3390",ago(82),95000,30,""],
+    ["Patel Traders","Bhavesh","9800000003","gu","PT-3412",ago(55),130000,30,""],
+    ["Shah Hardware Mart","Nilesh","9800000004","hi","SH-551",ago(95),60000,30,ago(66)],
+    ["Shah Hardware Mart","Nilesh","9800000004","hi","SH-588",ago(64),45000,30,ago(31)],
+    ["Shah Hardware Mart","Nilesh","9800000004","hi","SH-610",ago(38),52000,30,""],
+    ["Kohinoor Builders","Ms. Rao","9800000005","en","KB-77",ago(140),320000,60,ago(95)],
+    ["Kohinoor Builders","Ms. Rao","9800000005","en","KB-91",ago(96),280000,60,""],
+    ["Gupta Plumbing Co.","Sanjay","9800000006","hi","GP-12",ago(60),40000,15,ago(20)],
+    ["Gupta Plumbing Co.","Sanjay","9800000006","hi","GP-19",ago(33),38000,15,""],
+    ["Mehta Sanitaryware","Kiran","9800000007","gu","MS-401",ago(50),88000,30,ago(28)],
+    ["Mehta Sanitaryware","Kiran","9800000007","gu","MS-433",ago(25),76000,30,""]
+  ];
+  return "customer,contact,phone,language,invoice,invoice_date,amount,credit_days,paid_date\n"+r.map(x=>x.join(",")).join("\n");
+}
+
+function parse(text){
+  const lines = text.trim().split(/\r?\n/).filter(Boolean);
+  const head = lines.shift().split(",").map(s=>s.trim().toLowerCase());
+  const need = ["customer","invoice","invoice_date","amount","credit_days"];
+  const miss = need.filter(n=>!head.includes(n));
+  if (miss.length) throw new Error("Missing column(s): "+miss.join(", "));
+  return lines.map((l,i)=>{
+    const c = l.split(","); const o = {}; head.forEach((h,j)=>o[h]=(c[j]||"").trim());
+    o.amount = +o.amount; o.credit_days = +o.credit_days || 0;
+    if (!o.customer || isNaN(o.amount) || isNaN(new Date(o.invoice_date))) throw new Error("Row "+(i+2)+" has a bad customer, amount or date");
+    o.due = new Date(new Date(o.invoice_date).getTime() + o.credit_days*DAY);
+    o.paid = o.paid_date ? new Date(o.paid_date) : null;
+    o.language = (o.language||"en").toLowerCase();
+    return o;
+  });
+}
+
+function analyse(rows){
+  const by = {};
+  rows.forEach(r=>{ (by[r.customer] ||= {name:r.customer, contact:r.contact||"", phone:r.phone||"", lang:r.language, inv:[]}).inv.push(r); });
+  const list = Object.values(by).map(c=>{
+    const open = c.inv.filter(i=>!i.paid);
+    const paid = c.inv.filter(i=>i.paid).sort((a,b)=>a.paid-b.paid);
+    const overdueInv = open.filter(i=>i.due < today).map(i=>({...i, daysOver:Math.round((today-i.due)/DAY)})).sort((a,b)=>b.daysOver-a.daysOver);
+    const outstanding = open.reduce((s,i)=>s+i.amount,0);
+    const overdue = overdueInv.reduce((s,i)=>s+i.amount,0);
+    const lateness = paid.map(i=>Math.max(0,Math.round((i.paid-i.due)/DAY)));
+    const avgLate = lateness.length ? lateness.reduce((a,b)=>a+b,0)/lateness.length : 0;
+    const recent = lateness.slice(-2), older = lateness.slice(0,-2);
+    const avg = a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+    const slowing = lateness.length>=3 && avg(recent) > avg(older)+5;
+    const oldest = overdueInv[0]?.daysOver || 0;
+    let score = 100 - Math.min(40, avgLate*1.2) - Math.min(30, outstanding ? (overdue/outstanding)*30 : 0) - Math.min(20, oldest*0.4) - (slowing?10:0);
+    score = Math.max(5, Math.round(score));
+    const priority = overdue * (1 + oldest/30);
+    const dueSoon = open.filter(i=>i.due>=today && i.due < new Date(today.getTime()+7*DAY));
+    return {...c, open, overdueInv, outstanding, overdue, avgLate, slowing, oldest, score, priority, dueSoon, lateness};
+  });
+  return list;
+}
+
+const inr = n => "₹"+(n>=1e5 ? (n/1e5).toFixed(n%1e5===0?0:1)+"L" : n.toLocaleString("en-IN"));
+const tone = d => d>45 ? "final" : d>15 ? "firm" : "gentle";
+const healthCls = s => s>=70 ? "good" : s>=45 ? "warn" : "bad";
+const healthLbl = s => s>=70 ? "Healthy" : s>=45 ? "Watch" : "At risk";
+
+function message(c, lang){
+  const inv = c.overdueInv.length ? c.overdueInv : c.dueSoon.map(i=>({...i,daysOver:0}));
+  if (!inv.length) return {en:"Nothing overdue. No follow-up needed.",hi:"Koi payment pending nahi hai.",gu:"કોઈ ચુકવણી બાકી નથી."}[lang];
+  const total = inr(inv.reduce((s,i)=>s+i.amount,0));
+  const list = inv.map(i=>`• ${i.invoice} · ${inr(i.amount)}${i.daysOver?` · ${i.daysOver} ${lang==="gu"?"દિવસ":lang==="hi"?"din":"days"}`:""}`).join("\n");
+  const t = tone(c.oldest), n = c.contact || c.name;
+  const T = {
+    en:{gentle:`Hi ${n}, a quick reminder from ${SELLER}.\n\nThese bills are now due:\n${list}\nTotal: ${total}\n\nCould you arrange payment this week? If anything is pending from our side, just tell me and I'll sort it out. Thank you!`,
+        firm:`Hi ${n}, following up from ${SELLER}.\n\nThese bills are overdue:\n${list}\nTotal: ${total}\n\nPlease arrange payment by tomorrow so your next dispatch isn't held up. If there's an issue with any bill, let me know today.`,
+        final:`Hi ${n}, ${SELLER} here. These bills are long overdue:\n${list}\nTotal: ${total}\n\nWe'll need payment before we can dispatch new orders. Can we speak today to agree a date?`},
+    hi:{gentle:`Namaste ${n} ji, ${SELLER} se ek chhota reminder 🙏\n\nYeh bills ka payment due hai:\n${list}\nTotal: ${total}\n\nIs hafte payment ho jaaye toh badhiya. Hamari taraf se kuch pending ho toh bataiye, turant dekh lenge. Dhanyavaad!`,
+        firm:`Namaste ${n} ji, ${SELLER} se follow-up.\n\nYeh bills overdue hain:\n${list}\nTotal: ${total}\n\nKripya kal tak payment kar dijiye taaki agla dispatch na ruke. Kisi bill mein issue ho toh aaj hi bataiye.`,
+        final:`Namaste ${n} ji, ${SELLER} se. Yeh bills kaafi samay se pending hain:\n${list}\nTotal: ${total}\n\nNaye orders dispatch karne se pehle payment zaroori hai. Kya aaj baat karke ek date fix kar sakte hain?`},
+    gu:{gentle:`નમસ્તે ${n} ભાઈ, ${SELLER} તરફથી નમ્ર યાદ 🙏\n\nઆ બિલની ચુકવણી બાકી છે:\n${list}\nકુલ: ${total}\n\nઆ અઠવાડિયે ચુકવણી થઈ જાય તો સારું. અમારી બાજુથી કંઈ બાકી હોય તો જણાવજો. આભાર!`,
+        firm:`નમસ્તે ${n} ભાઈ, ${SELLER} તરફથી ફોલો-અપ.\n\nઆ બિલ ઓવરડ્યૂ છે:\n${list}\nકુલ: ${total}\n\nકૃપા કરીને કાલ સુધીમાં ચુકવણી કરશો, જેથી આગળનું ડિસ્પેચ ન અટકે. કોઈ બિલમાં તકલીફ હોય તો આજે જ જણાવજો.`,
+        final:`નમસ્તે ${n} ભાઈ, ${SELLER} તરફથી. આ બિલ ઘણા સમયથી બાકી છે:\n${list}\nકુલ: ${total}\n\nનવા ઓર્ડર ડિસ્પેચ કરતાં પહેલાં ચુકવણી જરૂરી છે. આજે વાત કરીને તારીખ નક્કી કરીએ?`}
+  };
+  return T[lang][t];
+}
+
+let data = [], view = "all", selected = null, lang = null;
+
+function render(){
+  const total = data.reduce((s,c)=>s+c.outstanding,0), over = data.reduce((s,c)=>s+c.overdue,0);
+  const risk = data.filter(c=>c.score<45);
+  const wavg = data.reduce((s,c)=>s+c.avgLate*c.outstanding,0)/(total||1);
+  document.getElementById("kpis").innerHTML = [
+    ["Outstanding", inr(total), `${data.length} customers`],
+    ["Overdue", inr(over), `${Math.round(over/(total||1)*100)}% of outstanding`],
+    ["At risk", inr(risk.reduce((s,c)=>s+c.overdue,0)), `${risk.length} customer${risk.length===1?"":"s"} with health under 45`],
+    ["Avg. days late", Math.round(wavg)+" days", "past invoices, weighted by balance"]
+  ].map(([l,v,h])=>`<div class="card kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="h">${h}</div></div>`).join("");
+
+  let list = [...data].sort((a,b)=>b.priority-a.priority), ans = "";
+  if (view==="owe"){ list = [...data].sort((a,b)=>b.outstanding-a.outstanding); ans = `${list[0].name} owes the most: ${inr(list[0].outstanding)} outstanding, ${inr(list[0].overdue)} of it overdue.`; }
+  if (view==="slip"){ list = data.filter(c=>c.slowing||c.score<45).sort((a,b)=>a.score-b.score); ans = list.length ? `${list.length} customer${list.length>1?"s are":" is"} slipping: ${list.map(c=>`${c.name} (${c.slowing?"paying later than before":"health "+c.score})`).join(", ")}.` : "Nobody is slipping right now."; }
+  if (view==="week"){ list = data.filter(c=>c.dueSoon.length); const s=list.reduce((t,c)=>t+c.dueSoon.reduce((x,i)=>x+i.amount,0),0); ans = list.length ? `${inr(s)} falls due in the next 7 days, from ${list.map(c=>c.name).join(", ")}. A soft reminder now prevents the overdue chase later.` : "Nothing falls due in the next 7 days."; }
+  if (view==="all") ans = "Ranked by money at risk × how long it's been overdue. Start at the top.";
+  document.getElementById("answer").textContent = ans;
+
+  document.getElementById("rows").innerHTML = list.map(c=>`<tr data-n="${c.name}" class="${selected===c.name?"sel":""}">
+    <td><div class="name">${c.name}</div><div class="meta">${c.contact?c.contact+" · ":""}${{en:"English",hi:"Hinglish",gu:"ગુજરાતી"}[c.lang]||"English"}${c.slowing?' · <span class="pill warn">Paying later</span>':""}</div></td>
+    <td class="num">${c.overdue?inr(c.overdue):'<span class="meta">—</span>'}</td>
+    <td class="hide-sm">${c.oldest?c.oldest+" days":'<span class="meta">—</span>'}</td>
+    <td><div class="score"><div class="bar"><i style="width:${c.score}%;background:var(--${healthCls(c.score)})"></i></div><span class="pill ${healthCls(c.score)}">${c.score} · ${healthLbl(c.score)}</span></div></td></tr>`).join("");
+  document.querySelectorAll("#rows tr").forEach(tr=>tr.onclick=()=>{selected=tr.dataset.n; lang=null; render();});
+  if (!selected && list[0]) { selected = list[0].name; return render(); }
+  renderPanel();
+}
+
+function renderPanel(){
+  const c = data.find(x=>x.name===selected); if(!c) return;
+  const L = lang || (["en","hi","gu"].includes(c.lang)?c.lang:"en");
+  const why = [];
+  if (c.overdue) why.push(`${inr(c.overdue)} overdue across ${c.overdueInv.length} bill${c.overdueInv.length>1?"s":""}, oldest ${c.oldest} days past due.`);
+  if (c.lateness.length) why.push(`Has paid past bills ${Math.round(c.avgLate)} days late on average (${c.lateness.join(", ")} days).`);
+  if (c.slowing) why.push("Recent payments are slower than earlier ones. Worth a call, not just a message.");
+  if (c.dueSoon.length) why.push(`${inr(c.dueSoon.reduce((s,i)=>s+i.amount,0))} more falls due this week.`);
+  if (!why.length) why.push("Pays on time. Nothing to chase.");
+  const suggest = c.oldest>45 ? "Call the owner today, and hold new dispatches until a payment date is agreed." : c.oldest>15 ? "Send a firm WhatsApp now, and call tomorrow if there's no reply." : c.overdue ? "A gentle WhatsApp reminder is enough." : "No action.";
+  const msg = message(c, L);
+  const wa = c.phone ? `https://wa.me/91${c.phone}?text=${encodeURIComponent(msg)}` : null;
+  document.getElementById("panel").innerHTML = `
+    <div class="meta">Suggested next step</div>
+    <h2>${c.name}</h2>
+    <p style="margin:6px 0 0;font-weight:500">${suggest}</p>
+    <ul class="why">${why.map(w=>`<li>${w}</li>`).join("")}</ul>
+    <div class="meta">WhatsApp draft · tone: ${tone(c.oldest)}</div>
+    <div class="tabs">${[["en","English"],["hi","Hinglish"],["gu","ગુજરાતી"]].map(([k,v])=>`<button class="chip" data-l="${k}" aria-pressed="${k===L}">${v}</button>`).join("")}</div>
+    <div class="msg" id="msg">${msg.replace(/</g,"&lt;")}</div>
+    <div class="acts"><button class="btn" id="copy">Copy</button>${wa?`<a class="primary" href="${wa}" target="_blank" rel="noopener">Open in WhatsApp</a>`:""}</div>
+    <p class="note">Sample numbers, so the WhatsApp link won't reach a real person.</p>`;
+  document.querySelectorAll("#panel [data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l; renderPanel();});
+  document.getElementById("copy").onclick=e=>{navigator.clipboard.writeText(msg); e.target.textContent="Copied";};
+}
+
+function load(text){
+  try { data = analyse(parse(text)); selected=null; lang=null; document.getElementById("err").textContent=""; render(); }
+  catch(e){ document.getElementById("err").textContent = e.message; }
+}
+document.querySelectorAll(".ask .chip").forEach(b=>b.onclick=()=>{view=b.dataset.q; document.querySelectorAll(".ask .chip").forEach(x=>x.setAttribute("aria-pressed",x===b)); selected=null; render();});
+const ta = document.getElementById("csv"); ta.value = sampleCSV();
+document.getElementById("load").onclick=()=>load(ta.value);
+document.getElementById("reset").onclick=()=>{ta.value=sampleCSV(); load(ta.value);};
+load(ta.value);
+</script>
+</body>
+</html>
